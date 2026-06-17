@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EvoCar – Project Summary</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;900&family=JetBrains+Mono:wght@400;600&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: #0a0a0a;
+    color: #f0f0f0;
+    font-family: 'Inter', sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    min-height: 100vh;
+    padding: 40px 20px;
+  }
+
+  .page {
+    width: 794px;
+    min-height: 1123px;
+    background: #111111;
+    border: 1px solid #1e1e1e;
+    padding: 56px 60px;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+  }
+
+  /* TOP ACCENT LINE */
+  .page::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, #3b82f6, #60a5fa, #3b82f6);
+  }
+
+  /* HEADER */
+  .header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+  }
+
+  .header-left h1 {
+    font-size: 52px;
+    font-weight: 900;
+    letter-spacing: -2px;
+    color: #ffffff;
+    line-height: 1;
+  }
+
+  .header-left h1 span {
+    color: #3b82f6;
+  }
+
+  .header-left .subtitle {
+    font-size: 13px;
+    font-weight: 500;
+    color: #3b82f6;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-top: 8px;
+  }
+
+  .header-right {
+    text-align: right;
+    padding-top: 6px;
+  }
+
+  .tag {
+    display: inline-block;
+    background: #1a2744;
+    border: 1px solid #3b82f6;
+    color: #60a5fa;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    border-radius: 3px;
+    margin-bottom: 6px;
+  }
+
+  /* DESCRIPTION */
+  .description {
+    font-size: 15px;
+    color: #9ca3af;
+    line-height: 1.7;
+    border-left: 2px solid #3b82f6;
+    padding-left: 16px;
+    max-width: 620px;
+  }
+
+  /* KEY METRICS */
+  .metrics {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+  }
+
+  .metric {
+    background: #161616;
+    border: 1px solid #222;
+    border-top: 2px solid #3b82f6;
+    padding: 24px 20px;
+    text-align: center;
+  }
+
+  .metric-number {
+    font-size: 42px;
+    font-weight: 900;
+    color: #ffffff;
+    font-family: 'JetBrains Mono', monospace;
+    line-height: 1;
+  }
+
+  .metric-number span {
+    color: #3b82f6;
+    font-size: 28px;
+  }
+
+  .metric-label {
+    font-size: 11px;
+    color: #6b7280;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    margin-top: 8px;
+    font-weight: 500;
+  }
+
+  /* STACKS */
+  .stacks {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+
+  .stack {
+    background: #161616;
+    border: 1px solid #222;
+    padding: 24px;
+  }
+
+  .stack h3 {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: #3b82f6;
+    margin-bottom: 16px;
+  }
+
+  .stack ul {
+    list-style: none;
+  }
+
+  .stack ul li {
+    font-size: 13.5px;
+    color: #d1d5db;
+    padding: 6px 0;
+    border-bottom: 1px solid #1e1e1e;
+    font-family: 'JetBrains Mono', monospace;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .stack ul li:last-child { border-bottom: none; }
+
+  .stack ul li::before {
+    content: '▸';
+    color: #3b82f6;
+    font-size: 10px;
+    flex-shrink: 0;
+  }
+
+  /* ABOUT */
+  .about {
+    background: #161616;
+    border: 1px solid #222;
+    padding: 24px;
+  }
+
+  .about h3 {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: #3b82f6;
+    margin-bottom: 12px;
+  }
+
+  .about p {
+    font-size: 13px;
+    color: #9ca3af;
+    line-height: 1.7;
+  }
+
+  /* FOOTER */
+  .footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 16px;
+    border-top: 1px solid #1e1e1e;
+    margin-top: auto;
+  }
+
+  .footer-left {
+    font-size: 12px;
+    color: #4b5563;
+    font-weight: 500;
+  }
+
+  .footer-left strong {
+    color: #9ca3af;
+  }
+
+  .footer-tags {
+    display: flex;
+    gap: 6px;
+  }
+
+  .footer-tag {
+    font-size: 10px;
+    color: #4b5563;
+    background: #161616;
+    border: 1px solid #222;
+    padding: 3px 8px;
+    border-radius: 2px;
+    font-family: 'JetBrains Mono', monospace;
+  }
+
+  @media print {
+    body { padding: 0; background: #0a0a0a; }
+    .page { width: 100%; min-height: 100vh; border: none; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="header">
+    <div class="header-left">
+      <h1>Evo<span>Car</span></h1>
+      <div class="subtitle">Sim-to-Real · Differential Drive Robot</div>
+    </div>
+    <div class="header-right">
+      <div class="tag">Engineering Project</div>
+    </div>
+  </div>
+
+  <div class="description">
+    Built a 2-wheel differential drive robot from scratch — simulated in PyBullet,
+    calibrated against real sensor data using a complementary filter for sensor fusion,
+    and PWM parameters optimized with Differential Evolution across 10,000 virtual runs.
+  </div>
+
+  <div class="metrics">
+    <div class="metric">
+      <div class="metric-number">3.2<span>cm</span></div>
+      <div class="metric-label">Position RMSE<br>after calibration</div>
+    </div>
+    <div class="metric">
+      <div class="metric-number">23<span>%</span></div>
+      <div class="metric-label">Fitness improvement<br>after optimization</div>
+    </div>
+    <div class="metric">
+      <div class="metric-number">10<span>k</span></div>
+      <div class="metric-label">Virtual simulation<br>runs</div>
+    </div>
+  </div>
+
+  <div class="stacks">
+    <div class="stack">
+      <h3>Hardware</h3>
+      <ul>
+        <li>ESP32 Microcontroller</li>
+        <li>TB6612FNG Motor Driver</li>
+        <li>MPU6050 IMU (Gyro + Accel)</li>
+        <li>INA219 Current Sensor</li>
+        <li>Quadrature Encoder</li>
+        <li>2× DC Motor</li>
+      </ul>
+    </div>
+    <div class="stack">
+      <h3>Software</h3>
+      <ul>
+        <li>Python + PyBullet</li>
+        <li>PlatformIO / Arduino (ESP32)</li>
+        <li>scipy · Differential Evolution</li>
+        <li>Sensor Fusion · Comp. Filter</li>
+        <li>matplotlib + pandas</li>
+        <li>Serial CSV · Data Pipeline</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="about">
+    <h3>The Loop</h3>
+    <p>
+      Real drive → Serial CSV → Calibrate simulation → 10,000 virtual runs →
+      Optimized parameters → Transfer back to hardware. The simulation was tuned
+      until position RMSE between sim and real dropped below 5 cm, then used as
+      the environment for evolutionary optimization of motor control parameters.
+    </p>
+  </div>
+
+  <div class="footer">
+    <div class="footer-left">
+      <strong>Maximilian Blickle</strong> · Electrical Engineering · Hochschule München · 2026
+    </div>
+    <div class="footer-tags">
+      <span class="footer-tag">Embedded C++</span>
+      <span class="footer-tag">PyBullet</span>
+      <span class="footer-tag">Evo. Algorithms</span>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>
